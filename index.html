@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Fire Calculator</title>
+
+<style>
+body{
+background:black;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+font-family:Arial;
+}
+
+.calculator{
+background:#111;
+padding:20px;
+border-radius:20px;
+box-shadow:0 0 30px orange;
+}
+
+#display{
+width:280px;
+height:60px;
+font-size:30px;
+margin-bottom:10px;
+background:#222;
+color:orange;
+border:none;
+border-radius:10px;
+text-align:right;
+padding-right:10px;
+}
+
+.buttons{
+display:grid;
+grid-template-columns:repeat(4,70px);
+gap:10px;
+}
+
+button{
+height:60px;
+font-size:22px;
+border:none;
+border-radius:10px;
+background:#222;
+color:white;
+cursor:pointer;
+}
+
+button:hover{
+background:orange;
+color:black;
+}
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+
+<input id="display" readonly>
+
+<div class="buttons">
+<button onclick="add('7')">7</button>
+<button onclick="add('8')">8</button>
+<button onclick="add('9')">9</button>
+<button onclick="add('/')">÷</button>
+
+<button onclick="add('4')">4</button>
+<button onclick="add('5')">5</button>
+<button onclick="add('6')">6</button>
+<button onclick="add('*')">×</button>
+
+<button onclick="add('1')">1</button>
+<button onclick="add('2')">2</button>
+<button onclick="add('3')">3</button>
+<button onclick="add('-')">−</button>
+
+<button onclick="add('0')">0</button>
+<button onclick="add('.')">.</button>
+<button onclick="clearDisplay()">C</button>
+<button onclick="add('+')">+</button>
+
+<button style="grid-column:span 4;"
+onclick="calculate()">=</button>
+</div>
+
+</div>
+
+<script>
+const clickSound = new Audio(
+"https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3"
+);
+
+function playSound(){
+clickSound.currentTime = 0;
+clickSound.play();
+}
+
+function add(value){
+playSound();
+document.getElementById("display").value += value;
+}
+
+function clearDisplay(){
+playSound();
+document.getElementById("display").value = "";
+}
+
+function calculate(){
+playSound();
+
+try{
+document.getElementById("display").value =
+eval(document.getElementById("display").value);
+}catch{
+document.getElementById("display").value = "Error";
+}
+}
+</script>
+
+</body>
+</html>
